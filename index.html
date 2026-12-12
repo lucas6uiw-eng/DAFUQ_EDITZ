@@ -5,8 +5,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DAFUQ EDITZ</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   background: #090909;
@@ -14,187 +18,223 @@ body {
   font-family: Arial, sans-serif;
   text-align: center;
 }
+
 header {
-  padding: 25px 12px;
+  padding: 25px 10px;
   background: #111;
-  border-bottom: 2px solid #e00000;
+  border-bottom: 2px solid red;
 }
-h1 { color: #ff1717; letter-spacing: 3px; }
-#slogan {
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  line-height: 1.5;
-  max-width: 650px;
-  margin: 12px auto 0;
+
+h1 {
+  color: red;
+  font-size: 36px;
+  margin: 5px;
 }
-.container { padding: 20px; max-width: 850px; margin: auto; }
-h2 { margin-top: 30px; }
-p { color: #bbb; }
+
+.slogan {
+  color: #ccc;
+  font-size: 14px;
+  padding: 10px;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 20px;
+}
+
 button {
-  background: #c90000;
-  color: white;
-  border: 0;
+  display: block;
+  width: 100%;
+  padding: 16px;
+  margin: 12px auto;
+  border: none;
   border-radius: 8px;
-  padding: 15px 22px;
-  margin: 10px;
-  font-size: 16px;
+  background: #b90000;
+  color: white;
+  font-size: 17px;
   font-weight: bold;
   cursor: pointer;
 }
-button:hover { background: #ff2020; }
-.secondary { background: #292929; }
-.card {
-  background: #171717;
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 20px;
-  margin: 18px 0;
+
+button:hover {
+  background: #e00000;
 }
+
+.secondary {
+  background: #292929;
+}
+
+.hidden {
+  display: none;
+}
+
 video {
   width: 100%;
-  max-width: 650px;
-  border-radius: 10px;
+  max-height: 420px;
   background: black;
+  border: 1px solid #444;
+  border-radius: 8px;
+  margin-top: 15px;
 }
-.hidden { display: none; }
-.back { background: #333; }
-footer { padding: 25px; color: #888; }
-a { color: #ff3333; }
+
+h2 {
+  color: red;
+}
+
+footer {
+  padding: 25px;
+  color: #777;
+}
 </style>
 </head>
+
 <body>
 
 <header>
   <h1>DAFUQ EDITZ</h1>
-  <p id="slogan">HAZ QUE TUS EDITS SE VEAN MÁS FLUIDOS Y EN FULL HD 60FPS</p>
+  <div class="slogan" id="slogan">
+    HAZ QUE TUS EDITS SE VEAN MÁS FLUIDOS Y EN FULL HD 60FPS
+  </div>
 </header>
 
+<!-- LANGUAGE -->
 <section id="language" class="container">
-  <h2 id="choose">SELECT YOUR LANGUAGE</h2>
-  <button onclick="setLanguage('en')">🇬🇧 ENGLISH</button>
-  <br>
-  <button class="secondary" onclick="setLanguage('es')">🇪🇸 ESPAÑOL</button>
+  <h2 id="languageTitle">SELECT YOUR LANGUAGE</h2>
+  <button onclick="chooseLanguage('en')">🇬🇧 ENGLISH</button>
+  <button class="secondary" onclick="chooseLanguage('es')">
+    🇪🇸 ESPAÑOL
+  </button>
 </section>
 
-<main id="home" class="container hidden">
-  <h2 id="welcome">WELCOME TO DAFUQ EDITZ</h2>
-  <p id="description">Choose an editing category to see an example.</p>
+<!-- CATALOG -->
+<section id="catalog" class="container hidden">
+  <h2 id="catalogTitle">CHOOSE YOUR EDIT</h2>
 
-  <div class="card">
-    <h2>💀 SKULL EDIT</h2>
-    <button onclick="openSection('skull')">OPEN</button>
-  </div>
+  <button onclick="openEdit('skull')">SKULL EDIT</button>
+  <button onclick="openEdit('slow')">SLOW MOTION BLUR EDIT</button>
+  <button onclick="openEdit('multi')">MULTI-EFFECT EDIT</button>
 
-  <div class="card">
-    <h2 id="slowTitle">🎬 SLOW MOTION BLUR EDIT</h2>
-    <button onclick="openSection('slow')">OPEN</button>
-  </div>
+  <p>
+    <a href="https://www.tiktok.com/@dafuq_editzoff"
+       target="_blank" style="color:red;">
+       TIKTOK @DAFUQ_EDITZOFF
+    </a>
+  </p>
+</section>
 
-  <div class="card">
-    <h2 id="multiTitle">⚡ MULTI-EFFECT EDIT</h2>
-    <button onclick="openSection('multi')">OPEN</button>
-  </div>
-
-  <p><a href="https://www.tiktok.com/@dafuq_editzoff" target="_blank">TikTok: @dafuq_editzoff</a></p>
-</main>
-
+<!-- SKULL -->
 <section id="skull" class="container hidden">
-  <button class="back" onclick="goHome()">← BACK</button>
-  <h2>💀 SKULL EDIT</h2>
-  <p id="skullDesc">Example video</p>
+  <h2>SKULL EDIT</h2>
+  <p id="skullDescription">Example video</p>
+
   <video controls playsinline preload="metadata">
-    <source src="skull-edit.mp4" type="video/mp4">
+    <source src="./skull-edit.mp4" type="video/mp4">
+    Your browser does not support this video.
   </video>
+
+  <button class="secondary" onclick="goBack()">BACK</button>
 </section>
 
+<!-- SLOW -->
 <section id="slow" class="container hidden">
-  <button class="back" onclick="goHome()">← BACK</button>
-  <h2 id="slowHeading">🎬 SLOW MOTION BLUR EDIT</h2>
-  <p id="slowDesc">Slow motion camera editing with blur.</p>
+  <h2>SLOW MOTION BLUR EDIT</h2>
+  <p id="slowDescription">Example video</p>
+
   <video controls playsinline preload="metadata">
-    <source src="slow-motion-blur-edit.mp4" type="video/mp4">
+    <source src="./slow-motion-blur-edit.mp4" type="video/mp4">
+    Your browser does not support this video.
   </video>
+
+  <button class="secondary" onclick="goBack()">BACK</button>
 </section>
 
+<!-- MULTI -->
 <section id="multi" class="container hidden">
-  <button class="back" onclick="goHome()">← BACK</button>
-  <h2 id="multiHeading">⚡ MULTI-EFFECT EDIT</h2>
-  <p id="multiDesc">Example video</p>
+  <h2>MULTI-EFFECT EDIT</h2>
+  <p id="multiDescription">Example video</p>
+
   <video controls playsinline preload="metadata">
-    <source src="multi-effect-edit.mp4" type="video/mp4">
+    <source src="./multi-effect-edit.mp4" type="video/mp4">
+    Your browser does not support this video.
   </video>
+
+  <button class="secondary" onclick="goBack()">BACK</button>
 </section>
 
-<footer>© DAFUQ EDITZ</footer>
+<footer>
+  © DAFUQ EDITZ
+</footer>
 
 <script>
-function setLanguage(lang) {
-  const es = lang === "es";
-  document.documentElement.lang = lang;
+let currentLanguage = "en";
+
+function chooseLanguage(language) {
+  currentLanguage = language;
 
   document.getElementById("language").classList.add("hidden");
-  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("catalog").classList.remove("hidden");
 
-  document.getElementById("slogan").textContent = es
-    ? "HAZ QUE TUS EDITS SE VEAN MÁS FLUIDOS Y EN FULL HD 60FPS"
-    : "MAKE YOUR EDITS LOOK SMOOTHER IN FULL HD 60FPS";
+  if (language === "es") {
+    document.getElementById("languageTitle").textContent =
+      "SELECCIONA TU IDIOMA";
 
-  document.getElementById("welcome").textContent =
-    es ? "BIENVENIDO A DAFUQ EDITZ" : "WELCOME TO DAFUQ EDITZ";
+    document.getElementById("catalogTitle").textContent =
+      "ELIGE TU EDICIÓN";
 
-  document.getElementById("description").textContent =
-    es ? "Elige una categoría para ver un ejemplo."
-       : "Choose an editing category to see an example.";
+    document.getElementById("slogan").textContent =
+      "HAZ QUE TUS EDITS SE VEAN MÁS FLUIDOS Y EN FULL HD 60FPS";
 
-  document.getElementById("slowTitle").textContent =
-    es ? "🎬 EDICIÓN DE CÁMARA LENTA CON DESENFOQUE"
-       : "🎬 SLOW MOTION BLUR EDIT";
+    document.getElementById("skullDescription").textContent =
+      "Vídeo de ejemplo";
 
-  document.getElementById("multiTitle").textContent =
-    es ? "⚡ EDICIÓN MULTI-EFECTO"
-       : "⚡ MULTI-EFFECT EDIT";
+    document.getElementById("slowDescription").textContent =
+      "Edición de cámara lenta con desenfoque";
 
-  document.getElementById("slowHeading").textContent =
-    es ? "🎬 EDICIÓN DE CÁMARA LENTA CON DESENFOQUE"
-       : "🎬 SLOW MOTION BLUR EDIT";
+    document.getElementById("multiDescription").textContent =
+      "Vídeo de ejemplo";
+  } else {
+    document.getElementById("languageTitle").textContent =
+      "SELECT YOUR LANGUAGE";
 
-  document.getElementById("slowDesc").textContent =
-    es ? "Edición de cámara lenta con desenfoque."
-       : "Slow motion camera editing with blur.";
+    document.getElementById("catalogTitle").textContent =
+      "CHOOSE YOUR EDIT";
 
-  document.getElementById("skullDesc").textContent =
-    es ? "Video de ejemplo" : "Example video";
+    document.getElementById("slogan").textContent =
+      "MAKE YOUR EDITS LOOK SMOOTHER IN FULL HD 60FPS";
 
-  document.getElementById("multiHeading").textContent =
-    es ? "⚡ EDICIÓN MULTI-EFECTO" : "⚡ MULTI-EFFECT EDIT";
+    document.getElementById("skullDescription").textContent =
+      "Example video";
 
-  document.getElementById("multiDesc").textContent =
-    es ? "Video de ejemplo" : "Example video";
+    document.getElementById("slowDescription").textContent =
+      "Slow motion blur editing";
 
-  document.getElementById("choose").textContent =
-    es ? "ELIGE TU IDIOMA" : "SELECT YOUR LANGUAGE";
-
-  document.querySelectorAll(".back").forEach(b => {
-    b.textContent = es ? "← VOLVER" : "← BACK";
-  });
-
-  document.querySelectorAll("#home .card button").forEach(b => {
-    b.textContent = es ? "ABRIR" : "OPEN";
-  });
+    document.getElementById("multiDescription").textContent =
+      "Example video";
+  }
 }
 
-function openSection(id) {
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById(id).classList.remove("hidden");
+function openEdit(section) {
+  document.getElementById("catalog").classList.add("hidden");
+
+  document.querySelectorAll("video").forEach(video => {
+    video.pause();
+    video.currentTime = 0;
+  });
+
+  document.getElementById(section).classList.remove("hidden");
 }
 
-function goHome() {
-  document.querySelectorAll("main, section").forEach(s => {
-    if (s.id !== "language") s.classList.add("hidden");
+function goBack() {
+  document.querySelectorAll("video").forEach(video => {
+    video.pause();
+    video.currentTime = 0;
   });
-  document.getElementById("home").classList.remove("hidden");
-  document.querySelectorAll("video").forEach(v => v.pause());
+
+  document.querySelectorAll("#skull, #slow, #multi")
+    .forEach(section => section.classList.add("hidden"));
+
+  document.getElementById("catalog").classList.remove("hidden");
 }
 </script>
 
