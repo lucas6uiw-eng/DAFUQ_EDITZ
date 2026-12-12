@@ -4,73 +4,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
 <title>DAFUQ EDITZ</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background: #080808;
   color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 header {
-  background: #111;
-  border-bottom: 2px solid red;
-  padding: 25px 12px;
+  text-align: center;
+  background: #101010;
+  border-bottom: 2px solid #d00000;
+  padding: 19px 12px 15px;
 }
 
-h1 {
-  color: red;
-  font-size: 36px;
-  margin: 5px;
+header h1 {
+  color: #ed0000;
+  font-size: 34px;
+  margin: 0 0 8px;
+  letter-spacing: 2px;
 }
 
-.slogan {
-  color: #ccc;
-  font-size: 13px;
-  margin-top: 12px;
+#slogan {
+  color: #bbb;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .container {
-  max-width: 750px;
-  margin: auto;
-  padding: 20px;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 14px 16px;
+  text-align: center;
 }
 
-h2 { color: red; }
+.hidden {
+  display: none !important;
+}
+
+h2 {
+  color: #ed0000;
+  font-size: 21px;
+  margin: 8px 0 14px;
+}
 
 button {
+  display: block;
   width: 100%;
-  padding: 16px;
-  margin: 10px 0;
-  background: #bd0000;
+  min-height: 47px;
+  margin: 7px 0;
+  padding: 12px;
+  background: #c90000;
   color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
+  border: 1px solid #ed0000;
+  border-radius: 7px;
+  font-size: 15px;
   font-weight: bold;
+  cursor: pointer;
 }
 
-.secondary { background: #292929; }
+button:active {
+  background: #800000;
+}
 
-.hidden { display: none; }
+.secondary {
+  background: #242424;
+  border-color: #444;
+}
+
+.language-buttons {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.description {
+  color: #bbb;
+  font-size: 14px;
+  margin: 8px 0 12px;
+}
+
+.video-box {
+  width: 100%;
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0;
+}
 
 video {
+  display: block;
   width: 100%;
-  max-height: 430px;
+  max-height: 420px;
   background: black;
-  border: 1px solid #444;
-  border-radius: 8px;
-  margin: 15px 0;
+}
+
+.back-button {
+  margin-top: 12px;
+}
+
+.tiktok {
+  display: inline-block;
+  color: #ed0000;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 12px 0;
 }
 
 footer {
-  color: #777;
-  padding: 25px;
+  text-align: center;
+  padding: 18px;
+  color: #666;
+  font-size: 12px;
 }
 </style>
 </head>
@@ -79,62 +133,111 @@ footer {
 
 <header>
   <h1>DAFUQ EDITZ</h1>
-  <div class="slogan" id="slogan">
+  <div id="slogan">
     HAZ QUE TUS EDITS SE VEAN MÁS FLUIDOS Y EN FULL HD 60FPS
   </div>
 </header>
 
+<!-- IDIOMA -->
 <section id="language" class="container">
   <h2 id="languageTitle">SELECT YOUR LANGUAGE</h2>
-  <button onclick="chooseLanguage('en')">🇬🇧 ENGLISH</button>
-  <button class="secondary" onclick="chooseLanguage('es')">🇪🇸 ESPAÑOL</button>
+
+  <div class="language-buttons">
+    <button onclick="chooseLanguage('en')">
+      🇬🇧 ENGLISH
+    </button>
+
+    <button class="secondary" onclick="chooseLanguage('es')">
+      🇪🇸 ESPAÑOL
+    </button>
+  </div>
 </section>
 
+<!-- CATALOGO -->
 <section id="catalog" class="container hidden">
   <h2 id="catalogTitle">CHOOSE YOUR EDIT</h2>
-  <button onclick="openEdit('skull')">SKULL EDIT</button>
-  <button onclick="openEdit('slow')">SLOW MOTION BLUR EDIT</button>
-  <button onclick="openEdit('multi')">MULTI-EFFECT EDIT</button>
 
-  <p>
-    <a href="https://www.tiktok.com/@dafuq_editzoff"
-       target="_blank" style="color:red;">
-      TIKTOK @DAFUQ_EDITZOFF
-    </a>
-  </p>
+  <button onclick="openEdit('skull')">
+    SKULL EDIT
+  </button>
+
+  <button onclick="openEdit('slow')">
+    SLOW MOTION BLUR EDIT
+  </button>
+
+  <button onclick="openEdit('multi')">
+    MULTI-EFFECT EDIT
+  </button>
+
+  <a class="tiktok"
+     href="https://www.tiktok.com/@dafuq_editzoff"
+     target="_blank" rel="noopener">
+    TIKTOK @DAFUQ_EDITZOFF
+  </a>
 </section>
 
+<!-- SKULL EDIT -->
 <section id="skull" class="container hidden">
   <h2>SKULL EDIT</h2>
-  <p class="example">Example video</p>
-  <video controls playsinline preload="metadata">
-    <source src="./skull-edit.mp4" type="video/mp4">
-  </video>
-  <button class="secondary" onclick="goBack()">BACK</button>
+  <p class="description example">Example video</p>
+
+  <div class="video-box">
+    <video controls playsinline preload="metadata">
+      <source src="./skull-edit.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <button class="secondary back-button" onclick="goBack()">
+    BACK
+  </button>
 </section>
 
+<!-- SLOW MOTION -->
 <section id="slow" class="container hidden">
   <h2>SLOW MOTION BLUR EDIT</h2>
-  <p class="example">Example video</p>
-  <video controls playsinline preload="metadata">
-    <source src="./slow-motion-blur-edit.mp4" type="video/mp4">
-  </video>
-  <button class="secondary" onclick="goBack()">BACK</button>
+  <p class="description example">Example video</p>
+
+  <div class="video-box">
+    <video controls playsinline preload="metadata">
+      <source src="./slow-motion-blur-edit.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <button class="secondary back-button" onclick="goBack()">
+    BACK
+  </button>
 </section>
 
+<!-- MULTI EFFECT -->
 <section id="multi" class="container hidden">
   <h2>MULTI-EFFECT EDIT</h2>
-  <p class="example">Example video</p>
-  <video controls playsinline preload="metadata">
-    <source src="./multi-effect-edit.mp4" type="video/mp4">
-  </video>
-  <button class="secondary" onclick="goBack()">BACK</button>
+  <p class="description example">Example video</p>
+
+  <div class="video-box">
+    <video controls playsinline preload="metadata">
+      <source src="./multi-effect-edit.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <button class="secondary back-button" onclick="goBack()">
+    BACK
+  </button>
 </section>
 
-<footer>© DAFUQ EDITZ</footer>
+<footer>
+  © 2026 DAFUQ EDITZ
+</footer>
 
 <script>
+let currentLanguage = "en";
+
+const sections = ["skull", "slow", "multi"];
+
 function chooseLanguage(language) {
+  currentLanguage = language;
+
+  document.documentElement.lang = language;
+
   document.getElementById("language").classList.add("hidden");
   document.getElementById("catalog").classList.remove("hidden");
 
@@ -148,19 +251,23 @@ function chooseLanguage(language) {
     ? "HAZ QUE TUS EDITS SE VEAN MÁS FLUIDOS Y EN FULL HD 60FPS"
     : "MAKE YOUR EDITS LOOK SMOOTHER IN FULL HD 60FPS";
 
-  document.querySelectorAll(".example").forEach(p => {
-    p.textContent = spanish ? "Vídeo de ejemplo" : "Example video";
+  document.querySelectorAll(".example").forEach(element => {
+    element.textContent =
+      spanish ? "Vídeo de ejemplo" : "Example video";
   });
 
-  document.querySelectorAll(".secondary").forEach(button => {
-    if (button.closest("section")?.id !== "language") {
-      button.textContent = spanish ? "VOLVER" : "BACK";
-    }
+  document.querySelectorAll(".back-button").forEach(button => {
+    button.textContent = spanish ? "VOLVER" : "BACK";
   });
 }
 
 function openEdit(id) {
   document.getElementById("catalog").classList.add("hidden");
+
+  sections.forEach(section => {
+    document.getElementById(section).classList.add("hidden");
+  });
+
   document.getElementById(id).classList.remove("hidden");
 }
 
@@ -170,8 +277,8 @@ function goBack() {
     video.currentTime = 0;
   });
 
-  ["skull", "slow", "multi"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
+  sections.forEach(section => {
+    document.getElementById(section).classList.add("hidden");
   });
 
   document.getElementById("catalog").classList.remove("hidden");
